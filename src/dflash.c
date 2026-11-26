@@ -162,8 +162,8 @@ bool qw_dflash_load(qw_model *m, const char *pack, const char *vocab, qw_dflash 
         else if (!strcmp(ent[i].dtype, "q4_0")) {
             const uint64_t r = (uint64_t)ent[i].rows;
             if (ent[i].cols % 512) { // df_q4 的 kernel 要求
-                free(where); free(vids); free(raw); free(ent);
                 snprintf(err, errlen, "DFlash2：%s 的欄數 %d 不是 512 的倍數", ent[i].name, ent[i].cols);
+                free(where); free(vids); free(raw); free(ent);
                 return false;
             }
             if (q8) tot += al(r * ent[i].cols) + 2 * al(r * (ent[i].cols / 64) * 2);
@@ -254,8 +254,8 @@ bool qw_dflash_load(qw_model *m, const char *pack, const char *vocab, qw_dflash 
     // draft vocab 的 lm_head 列
     for (int i = 0; i < d->nv; i++)
         if (vids[i] >= (uint32_t)LH->out) {
-            free(where); free(vids); free(raw); free(ent);
             snprintf(err, errlen, "DFlash2：draft vocab 第 %d 個 token %u 超出 lm_head", i, vids[i]);
+            free(where); free(vids); free(raw); free(ent);
             return false;
         }
     if (LH->gq) {
