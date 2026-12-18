@@ -255,6 +255,8 @@ st_file *st_open(const char *path, char *err, size_t errlen) {
     f->map = map;
     f->size = (size_t)sb.st_size;
     f->path = strdup(path);
+    f->src_path = strdup(path); // 整個檔案從 0 開始 map
+    f->src_off = 0;
     for (int i = 0; i < f->ntensors; i++) {
         st_tensor *t = &f->tensors[i];
         if (t->offset + t->nbytes > f->size) {
@@ -274,6 +276,7 @@ void st_close(st_file *f) {
     if (f->map) munmap(f->map, f->size);
     if (f->fd >= 0) close(f->fd);
     free(f->path);
+    free(f->src_path);
     free(f);
 }
 

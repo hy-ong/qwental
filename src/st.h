@@ -26,6 +26,7 @@ typedef struct {
     uint64_t nbytes;
     const void *data; // mmap 後的位址
     int gq;           // GGUF 的量化區塊：ggml type + 1（0 = 一般 dtype）。資料是原始區塊位元組（dtype ST_U8）
+    int sq;           // Strata 的 S_K 區塊：格式碼 1–8（strata.h 的 SQ_*；0 = 一般 dtype）。資料是 superblock 位元組（dtype ST_U8）
 } st_tensor;
 
 typedef struct {
@@ -36,6 +37,9 @@ typedef struct {
     uint64_t data_start;
     st_tensor *tensors;
     int ntensors;
+    // map 的內容在磁碟上的來源（Qwen4 的 .strata 區域用；NULL = 只在記憶體裡，例如 GGUF 的裝置映像與前處理區域）
+    char *src_path;
+    uint64_t src_off;
 } st_file;
 
 // 開啟並解析單一 safetensors 檔。失敗回傳 NULL，原因寫進 err。
